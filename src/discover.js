@@ -36,7 +36,7 @@ export function discoveryView({root,rows,key,save,detail,notify}){
       root.innerHTML=`<div class="landing">
         <div class="intro"><div class="signal" aria-hidden="true">${waveform}</div>
           <h1>Who do you want<br>to <em>connect with?</em></h1>
-          ${form()}<p class="caption">France, Germany or Mexico · Up to 12 authors per search</p>
+          ${form()}<p class="caption">France, Germany or Mexico · Up to 25 authors per search</p>
           <p class="warn" role="alert">${escapeText(warning)}</p>
         </div>
         <aside><h2>How it works</h2><ol>${stepsList.map(([title,copy])=>'<li><strong>'+title+'</strong><p>'+copy+'</p></li>').join('')}</ol></aside>

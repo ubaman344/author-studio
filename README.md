@@ -13,7 +13,7 @@ Visit http://127.0.0.1:49371/ in a browser. The development server serves only t
 
 ## Discovery
 
-The landing page starts blank. Search sends the brief to Gemini once. For example, try “Find ten romantic authors from France”. The maximum is 12 per search. Do not include confidential information. This feature needs the local Node server or a deployed Cloudflare Worker with GEMINI_API_KEY set. Running tests and building the project do not generate model calls.
+The landing page starts blank. Search sends the brief to Gemini once. For example, try “Find ten romantic authors from France”. The default is 10 authors, with a maximum of 25 per search. Fewer results may match public records. Do not include confidential information. This feature needs the local Node server or a deployed Cloudflare Worker with GEMINI_API_KEY set. Running tests and building the project do not generate model calls.
 
 Gemini suggests authors, books and audio ideas from model knowledge. There is no paid Google Search grounding. Open Library and Wikidata provide matching public records, author sites and social handles when available. Records with no matching directory entry are omitted. Name matches are not identity verification. Directory information may be inaccurate or stale. Open the public sources, check the title, genre, market and author, and confirm any contact route accepts professional inquiries. Links are not endorsements. If a route is missing, expand Verify profile to look up the publisher.
 

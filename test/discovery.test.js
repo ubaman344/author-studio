@@ -1,12 +1,17 @@
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {requested} from '../scripts/discovery.js'
+import {requested,discover} from '../scripts/discovery.js'
 import worker from '../worker.js'
 
 test('understands quantity and caps model requests',()=>{
   assert.equal(requested('ten romantic authors from France'),10)
   assert.equal(requested('three authors'),3)
-  assert.equal(requested('20 authors'),12)
+  assert.equal(requested('20 authors'),20)
+  assert.equal(requested('romance authors in France'),10)
+  assert.equal(requested('twenty-five writers'),25)
+  assert.equal(requested('twenty three authors'),23)
+  assert.equal(requested('100 authors'),25)
+  assert.equal(requested('twenty authors'),20)
 })
 test('a single Gemini call proposes names and only directory links survive',async t=>{
   const origin='https://demo.workers.dev'
@@ -37,4 +42,22 @@ test('a single Gemini call proposes names and only directory links survive',asyn
   assert.equal(r.checked,false)
   assert.ok(r.profiles.some(p=>p.href==='https://example.org/'))
   assert.ok(r.profiles.some(p=>p.label==='Instagram'))
+})
+
+test('25 directory matches require just one model call',async()=>{
+  const people=Array.from({length:26},(_,i)=>({name:'Writer '+String.fromCharCode(65+i),market:'France'}))
+  let calls=0
+  const result=await discover('Find 25 French authors',async prompt=>{
+    calls++
+    assert.match(prompt,/up to 25 living/)
+    return JSON.stringify(people)
+  },async url=>{
+    const query=new URL(url).searchParams.get('q')
+    if(!query)return Response.json({})
+    const docs=people.filter(p=>query.includes('"'+p.name+'"')).map((p,i)=>({...p,key:'OL'+(i+1)+'A'}))
+    return Response.json({docs})
+  })
+  assert.equal(calls,1)
+  assert.equal(result.authors.length,25)
+  assert.equal(result.authors.at(-1).name,'Writer Y')
 })
