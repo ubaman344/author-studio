@@ -4,7 +4,7 @@ import {research} from './scripts/research.js'
 
 try { process.loadEnvFile('.env') } catch(e){ if(e.code!=='ENOENT')throw e }
 const host='127.0.0.1:49371'
-const paths=['/index.html','/src/core.js','/src/app.js','/src/seed.js','/src/style.css']
+const paths=['/index.html','/src/core.js','/src/app.js','/src/discover.js','/src/style.css']
 createServer(async(req,res)=>{
   const send=(code,data,type='application/json')=>{
     res.writeHead(code,{'Content-Type':type+'; charset=utf-8','Cache-Control':'no-store'})

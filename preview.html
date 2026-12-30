@@ -44,16 +44,68 @@ label{display:block;margin:10px 0}label input:not([type=checkbox]),label select,
 textarea{min-height:100px;resize:vertical}summary{cursor:pointer;padding:12px 0;font-weight:600}
 #message{min-height:210px}.title{margin:34px 0 20px}.empty{padding:36px;text-align:center}
 @media(max-width:850px){.bar{flex-wrap:wrap;padding-top:12px}nav{order:3;width:100%;justify-content:center}nav button{padding:12px 7px}.wave{display:none}.hero{padding:18px}form.search{flex-wrap:wrap}.search input{flex-basis:100%}.metrics{grid-template-columns:1fr 1fr}.brand span{display:none}.grid{grid-template-columns:1fr}dialog{padding:16px}td,th{padding:12px}td:last-child,th:last-child{position:sticky;right:0;background:var(--panel)}}
+
+/* Discovery */
+body{background:#0e0e12}
+header{background:#111115}
+.brand i{box-shadow:0 3px 18px #ee193124}
+nav .on{border-color:#ff3549}
+.landing{min-height:calc(100svh - 165px);display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:center;gap:8%;padding:72px 2%}
+.intro{min-width:0}
+.signal{height:72px;display:flex;align-items:center;gap:3px;max-width:310px;margin-bottom:26px;mask-image:linear-gradient(90deg,#000 50%,transparent)}
+.signal span{flex:1;background:linear-gradient(#ff7c72,#fa203f);border-radius:8px}
+.intro h1{font-size:clamp(46px,5.1vw,78px);line-height:1.065;letter-spacing:-.056em;font-weight:690}
+em{font-style:normal;color:#ff5365}
+.finder{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #46464e;background:#1b1b22;border-radius:18px;box-shadow:0 12px 42px #0002;margin:36px 0 14px}
+.finder:focus-within{border-color:#ff6976;box-shadow:0 0 0 4px #ff425016}
+.finder input{flex:1;min-width:0;background:none;border:none;outline:none;font-size:17px}
+.finder input::placeholder{color:#a7a7b0}
+.finder button{display:flex;align-items:center;gap:8px;padding:15px 24px;font-size:16px;border-radius:12px}
+.caption,.landing aside p{color:#a3a3ae;font-size:14px}
+.warn{color:#ff929c;margin-top:15px}
+.landing aside{padding:8px 0 8px 32px;border-left:1px solid #313139}
+.landing aside h2{font-size:19px;margin-bottom:28px}
+.landing ol{margin:0;padding:0;list-style:none;counter-reset:step}
+.landing li{position:relative;padding:0 0 27px 45px;counter-increment:step}
+.landing li:last-child{padding-bottom:0}
+.landing li::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;width:30px;line-height:30px;font-size:12px;text-align:center;border-radius:50%;background:#2e1a21;color:#ff8991;font-weight:650}
+.landing li p{margin-top:4px}
+.tuning{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at 50% 42%,#37141f 0%,#101014 56%);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:14px;padding:26px}
+.tuning h2{font-size:32px}
+.tuning p{max-width:620px;overflow-wrap:anywhere;max-height:22vh;overflow:auto}
+.tuning button{margin-top:24px;background:transparent}
+.pulse{display:grid;place-items:center;color:white;width:104px;height:104px;border-radius:33px;background:linear-gradient(135deg,#ff6375,#d30c2a);margin-bottom:30px;animation:radioPulse 1.7s ease-in-out infinite}
+@keyframes radioPulse{0%,100%{opacity:.54;transform:scale(.95);box-shadow:0 0 0 0 #ff465633}50%{opacity:1;transform:scale(1.05);box-shadow:0 0 0 18px #ff465616,0 0 0 38px #ff46560c}}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+.results{padding:26px 0}
+.results .finder{margin:14px 0 32px}
+.back{background:transparent;border:none;color:#c9c9d0;padding:6px 0}
+.results h1{font-size:32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:18px;margin-top:24px}
+.cards article{display:flex;flex-direction:column;border:1px solid #34343c;border-radius:18px;padding:23px;background:linear-gradient(135deg,#1e1e25,#16161b);overflow-wrap:anywhere}
+.cards article h2{margin:16px 0 2px;font-size:25px}
+.cards article p{color:#c6c6cf}
+.cards article .book{font:italic 18px/1.5 Georgia;color:#ffabb3;margin-bottom:14px}
+.cards summary{font-size:14px;margin:8px 0}
+.cards details{font-size:14px;color:#ddd}
+.cardFoot{margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.cardFoot button{width:100%;margin-top:8px}
+.number{font:14px monospace;color:#9696a4}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 16px;font-size:14px}
+.links a{text-underline-offset:4px}
+dialog{width:min(840px,96vw);margin:auto;height:auto;max-height:92svh;border-radius:20px}
+@media(max-width:900px){.landing{grid-template-columns:1fr;gap:48px;padding:42px 0}.landing aside{border:0;padding:0}.landing ol{display:grid;grid-template-columns:1fr 1fr;gap:16px}.landing li{padding-bottom:6px}.landing aside h2{margin-bottom:18px}}
+@media(max-width:560px){.finder{display:grid;grid-template-columns:100%;margin-top:24px}.finder input{font-size:16px;padding:10px 6px;width:100%}.finder button{justify-content:center;padding:11px}.landing ol{grid-template-columns:1fr}.intro h1{font-size:clamp(36px,10vw,50px)}.signal{height:46px;max-width:200px}.caption{font-size:12px}dialog{padding:14px}}
 </style>
 <header><div class="wrap bar">
-<div class="brand"><i>▶</i> Pocket FM <span>Author Studio</span></div>
+<div class="brand"><i aria-hidden="true"><svg viewBox="0 0 32 32" height="28" stroke="white" stroke-width="3" stroke-linecap="round"><path d="M5 14v5M11 8v16M17 4v24M23 10v12M29 14v5"/></svg></i> Pocket FM <span>Author Studio</span></div>
 <nav><button data-tab="Discover">Discover</button><button data-tab="Pipeline">Pipeline</button><button data-tab="Follow-ups">Follow-ups</button></nav>
 <button id="backup">Workspace</button></div></header>
 <main class="wrap">
 <div id="top"></div>
 <div id="notice" role="status"></div>
 <div id="body"></div>
-<footer>Independent Pocket FM portfolio concept · Stored in this browser · Manual outreach only</footer>
+<footer>Independent Pocket FM concept · Pipeline saved in this browser · Use public information only</footer>
 </main>
 <dialog id="panel"></dialog>
 <script>(()=>{const markets = {France:'French', Germany:'German', Mexico:'Spanish'}
@@ -121,43 +173,99 @@ function merge(rows,incoming){
   return additions.length
 }
 
-async function discoverFree(brief,request=fetch){
-  const q=parse(brief)
-  const results=[]
-  const national={France:'French',Germany:'German',Mexico:'Mexican'}
-  for(const market of q.countries.length?q.countries:Object.keys(markets)){
-    const category='incategory:Living_people incategory:21st-century_'+national[market]+'_novelists'
-    const queries=q.genres.map(g=>g+' '+category)
-    queries.push(category)
-    for(const query of queries){
-      if(query===category&&results.some(x=>x.market===market))break
-      const params=new URLSearchParams({origin:'*',action:'query',format:'json',generator:'search',gsrsearch:query,gsrlimit:'20',prop:'extracts',exintro:'1',explaintext:'1',exchars:'480',exlimit:'20'})
-      const res=await request('https://en.wikipedia.org/w/api.php?'+params,{signal:AbortSignal.timeout(18000)})
-      if(!res.ok)throw Error('Wikipedia returned '+res.status+'. Try again later.')
-      const data=await res.json()
-      if(data.error)throw Error(data.error.info)
-      for(const page of Object.values(data.query?.pages||{}).sort((a,b)=>a.index-b.index)){
-        const name=page.title.replace(/ \([^)]*\)$/,'')
-        if(results.some(x=>key(x.name)===key(name)))continue
-        results.push({name,market,summary:page.extract||'',source:'https://en.wikipedia.org/?curid='+page.pageid,term:query===category?'General novelist search':query.split(' incategory')[0]})
-      }
+
+const radio = `<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M11 23L48 7"/><rect x="7" y="23" width="50" height="33" rx="7"/>
+  <circle cx="23" cy="40" r="8"/><path d="M38 35h11M38 41h11M38 47h6"/>
+</svg>`
+
+function publicLinks(r){
+  const links=(r.profiles||[]).filter(p=>p&&typeof p.href==='string'&&/^https?:\/\//i.test(p.href))
+  if(!links.length)return ''
+  return '<div class="links">'+links.map(p=>'<a href="'+escapeText(p.href)+'" rel="noopener noreferrer" target="_blank">'+escapeText(p.label)+' ↗</a>').join('')+'</div>'
+}
+const escapeText=value=>String(value??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
+const stepsList=[
+  ['Find authors','Describe the market, genre and readership.'],
+  ['Verify profiles','Check their books and public channels.'],
+  ['Build your list','Save the authors you want to contact.'],
+  ['Reach out','Review a draft and plan your follow-up.']
+]
+
+function discoveryView({root,rows,key,save,detail,notify}){
+  let brief='',results=null,controller=null,warning=''
+  const byName=r=>rows.find(x=>key(x.name)===key(r.name))
+  const waveform=Array.from({length:82},(_,i)=>'<span style="height:'+Math.round(4+Math.abs(Math.sin(i*.213)*Math.cos(i*.77))*62)+'px"></span>').join('')
+  function form(){
+    return `<form class="finder" id="search">
+      <input type="search" autocomplete="off" id="brief" required maxlength="700" aria-label="Describe the authors" value="${escapeText(brief)}" placeholder="Find 10 romance authors from France">
+      <button class="primary"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> Search</button>
+    </form>`
+  }
+  function screen(){
+    if(controller){
+      root.innerHTML=`<div class="tuning" role="status"><div class="pulse">${radio}</div><h2>Finding authors…</h2><p>${escapeText(brief)}</p><small>Matching your brief and looking up public profiles</small><button id="cancel">Cancel search</button></div>`
+      root.querySelector('#cancel').onclick=()=>{controller.abort();controller=null;screen()}
+      return
+    }
+    if(results===null){
+      root.innerHTML=`<div class="landing">
+        <div class="intro"><div class="signal" aria-hidden="true">${waveform}</div>
+          <h1>Who do you want<br>to <em>connect with?</em></h1>
+          ${form()}<p class="caption">France, Germany or Mexico · Up to 12 authors per search</p>
+          <p class="warn" role="alert">${escapeText(warning)}</p>
+        </div>
+        <aside><h2>How it works</h2><ol>${stepsList.map(([title,copy])=>'<li><strong>'+title+'</strong><p>'+copy+'</p></li>').join('')}</ol></aside>
+      </div>`
+    }else{
+      const authors=results.authors.filter(r=>byName(r)?.stage!==7)
+      root.innerHTML=`<div class="results"><button class="back" id="reset">← New search</button>${form()}
+        <div class="row spread"><h1>${authors.length} ${authors.length===1?'author':'authors'} found</h1><small>Up to ${results.limit} requested</small></div>
+        <p class="dim">Gemini suggestions with matching public records. Confirm the identity, book and genre before outreach.</p>
+        <div class="cards">${authors.map((r,i)=>{
+          const saved=byName(r)
+          const contact=r.profiles.some(p=>!['Open Library','Wikidata'].includes(p.label))
+          return `<article><div class="row spread"><small>${escapeText(r.market)} · ${escapeText(r.genre)}</small><span class="number">${String(i+1).padStart(2,'0')}</span></div>
+          <h2>${escapeText(r.name)}</h2><p class="book">${escapeText(r.work||'Work to verify')}</p>
+          <p>${escapeText(r.fit)}</p>
+          <details><summary>Verify profile</summary>
+          <p>Confirm the author and title using these records. A social account may be for readers only.</p>
+          <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(r.name+' '+r.work+' '+({France:'éditeur contact auteur',Germany:'Verlag Autor Kontakt',Mexico:'editorial contacto autor'})[r.market])}">Look up publisher contact ↗</a>
+          </details>
+          <div class="cardFoot"><small>${contact?'Public channels':'Directory records only · Contact unknown'}</small>${publicLinks(r)}
+          <button class="${saved?'':'primary'}" data-save="${i}">${saved?'Open saved profile':'＋ Add to pipeline'}</button></div></article>`
+        }).join('')}</div>
+        ${authors.length?'':'<section class="empty">No matching public records. Try another genre or a broader brief.</section>'}</div>`
+      root.querySelector('#reset').onclick=()=>{results=null;brief='';screen()}
+      root.querySelectorAll('[data-save]').forEach(button=>button.onclick=()=>{
+        const r=authors[button.dataset.save],existing=byName(r)
+        if(existing)return detail(existing)
+        r.log.push({date:new Date().toLocaleDateString(),text:'Added from discovery. Check public records before contacting.'})
+        rows.push(r);save();notify(r.name+' saved to Pipeline.')
+      })
+    }
+    const input=root.querySelector('#brief')
+    input.oninput=()=>brief=input.value
+    root.querySelector('#search').onsubmit=async event=>{
+      event.preventDefault()
+      brief=input.value.trim()
+      if(!brief)return input.focus()
+      warning='';notify('');results=null
+      const active=new AbortController()
+      controller=active;screen()
+      const timer=setTimeout(()=>active.abort(),90000)
+      try{
+        if(location.protocol==='file:'||location.hostname.endsWith('.github.io'))throw Error('Open the Cloudflare site or local Node server to run search.')
+        const res=await fetch('/research',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'discover',brief}),signal:active.signal})
+        const data=await res.json()
+        if(!res.ok||!Array.isArray(data.authors))throw Error(data.error||'Search unavailable. Please retry.')
+        if(active===controller)results=data
+      }catch(e){if(active===controller)warning=active.signal.aborted?'Search timed out. Try a shorter brief.':e.message}
+      finally{clearTimeout(timer);if(active===controller){controller=null;screen();window.scrollTo(0,0)}}
     }
   }
-  return results.slice(0,q.limit)
+  return {screen,leave(){controller?.abort();controller=null}}
 }
-
-const examples=[
-['Guillaume Musso','France','La Fille de Brooklyn','XO reports over 28 million copies sold worldwide across his novels.','https://www.gmusso-xoeditions.com/en/a-travers-le-monde/','Calmann-Lévy · foreign rights team. Ask for a referral.','https://www.guillaumemusso.com/faq/foreign-rights/','La photo qui bouleverse le récit me donne envie de découvrir un secret différent à la fin de chaque épisode.','https://www.guillaumemusso.com/livre/la-fille-de-brooklyn-9782253912828/'],
-['Sebastian Fitzek','Germany','Die Therapie','The author’s site identifies this bestseller and its screen adaptation.','https://sebastianfitzek.de/film/die-therapie/','Literary agent listed under Mein Literaturagent','https://sebastianfitzek.de/impressum/','Die rätselhafte Besucherin bringt mich auf die Idee, eine neue Geschichte in einer Reihe widersprüchlicher Tonaufnahmen zu erzählen.','https://sebastianfitzek.de/buch/die-therapie/'],
-['Laura Esquivel','Mexico','Como agua para chocolate','Scenic Rights reports translations into more than 30 languages.','https://www.scenicrights.com/wp-content/uploads/2023/09/d6Pe7bfL0TwxX9wYVPw.pdf#page=4','Scenic Rights · rights inquiry form. Confirm current representation.','https://www.scenicrights.com/es/contacto/','La relación entre cocina y memoria me inspiró una idea para una historia nueva en la que cada episodio empieza con un sonido de la cocina.','https://www.scenicrights.com/wp-content/uploads/2023/09/d6Pe7bfL0TwxX9wYVPw.pdf#page=3']]
-
-const seed=examples.map(([name,market,work,audience,proofURL,rep,route,hook,workURL],i)=>({
-  name,market,work,audience,proofURL,route,hook,workURL,rep,
-  published:i===0?'2026-03-03':'', releaseURL:i===0?'https://www.guillaumemusso.com/livre/nouveaute-2026-9782702192979/':'', genre:['Thriller','Thriller','Romance'][i],
-  channel:['Publisher','Literary agent','Referral'][i],
-  fit:['A single photograph can anchor a sequence of revelations.','Conflicting accounts can unfold through separate recorded interviews.','Kitchen sounds could introduce a different family memory each episode.'][i]
-}))
-
 
 
 
@@ -169,12 +277,11 @@ const options=(values,selected)=>values.map(v=>'<option '+(v===selected?'selecte
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)
 const storage='studio-v1'
 const panel=$('panel')
-const example='Find 100 established romance and thriller authors in France actively publishing stories suitable for serialized audio fiction'
-
-let rows=seed.map(r=>({...record(r),log:[{date:'Sample',text:r.rep}]}))
-let tab='Discover',brief='',market='',stage='',busy=false
+let rows=[]
+let tab='Discover',market='',stage=''
 const notify=t=>$('notice').textContent=t
-try{const saved=localStorage.getItem(storage);if(saved) rows=JSON.parse(saved)}catch{notify('Storage unavailable. Export a backup before leaving.')}
+try{const saved=localStorage.getItem(storage);if(saved) rows=JSON.parse(saved).filter(r=>!(r.stage===0&&r.log?.length===1&&r.log[0].date==="Sample"))}catch{notify('Storage unavailable. Export a backup before leaving.')}
+const discovery=discoveryView({root:$('body'),rows,key,save,detail,notify})
 function save(){
   try{localStorage.setItem(storage,JSON.stringify(rows))}catch{notify('Could not save locally. Export a backup.')}
   render()
@@ -198,50 +305,27 @@ function switchTab(t){
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab))
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab))
-  const discovery=tab==='Discover'
-  $('top').innerHTML=discovery?'<div class="hero"><div class="wave">'+Array.from({length:42},(_,i)=>'<b style="height:'+Math.round(8+Math.abs(Math.cos(i*.56)*Math.sin(i*.21))*82)+'px"></b>').join('')+'</div><h1>Discover authors</h1><p>Find the next voice for an original audio series.</p><form id="search" class="search"><input id="brief" maxlength="700" aria-label="Author brief" placeholder="Try a market, genre and readership requirement…" value="'+esc(brief)+'"><button>Filter saved</button><button type="button" class="primary" id="live" '+(busy?'disabled':'')+'>'+(busy?'Searching…':'Free Wikipedia search')+'</button></form><div class="row"><button id="example">Try France brief</button><button id="clear">Clear</button><small>Keywords filter saved profiles. Wikipedia searches markets and genre keywords.</small></div></div>':'<h1 class="title">'+tab+'</h1>'
+  if(tab==='Discover'){
+    $('top').innerHTML=''
+    discovery.screen()
+    return
+  }
+  discovery.leave()
+  $('top').innerHTML='<h1 class="title">'+tab+'</h1>'
   const due=r=>r.stage<6&&r.due&&r.due<=today()
   const metrics=[['Authors',rows.length],['Sources checked',rows.filter(r=>r.checked).length],['Due today or overdue',rows.filter(due).length],['Onboarded',rows.filter(r=>r.stage===6).length]]
-  const q=parse(discovery?brief:'')
-  const visible=rows.filter(r=>(!discovery||matches(r,q))&&(tab!=='Follow-ups'||r.due&&r.stage<6)&&(!market||r.market===market)&&(!stage||steps[r.stage]===stage))
+  const visible=rows.filter(r=>(tab!=='Follow-ups'||r.due&&r.stage<6)&&(!market||r.market===market)&&(!stage||steps[r.stage]===stage))
   visible.sort((a,b)=>tab==='Follow-ups'?a.due.localeCompare(b.due):score(b)-score(a))
-  const list=visible.slice(0,discovery?q.limit:Infinity)
+  const list=visible
   $('body').innerHTML='<div class="metrics">'+metrics.map(([k,v])=>'<div><small>'+k+'</small><strong>'+v+'</strong></div>').join('')+'</div>'+
-    '<div class="row spread"><h2>'+(discovery?'Shortlist':tab==='Pipeline'?'All relationships':'Scheduled actions')+' · '+list.length+'</h2><div class="row"><select aria-label="Market" id="market"><option value="">All markets</option>'+options(Object.keys(markets),market)+'</select>'+
-    (!discovery?'<select aria-label="Stage" id="stage"><option value="">All stages</option>'+options(steps,stage)+'</select>':'')+
+    '<div class="row spread"><h2>'+(tab==='Pipeline'?'All relationships':'Scheduled actions')+' · '+list.length+'</h2><div class="row"><select aria-label="Market" id="market"><option value="">All markets</option>'+options(Object.keys(markets),market)+'</select>'+
+    ('<select aria-label="Stage" id="stage"><option value="">All stages</option>'+options(steps,stage)+'</select>')+
     '<button id="new">+ Add author</button></div></div>'+
-    (discovery&&brief?'<p class="dim">Saved filters · '+esc([...q.countries,...q.genres,q.active?'Release within 730 days':'',q.audio?'Audio rationale':'',q.established?'Audience evidence':'','Up to '+q.limit].filter(Boolean).join(' / '))+'</p>':'')+
-    (list.length?'<div class="table"><table><thead><tr><th>Author / Work</th><th>Market</th><th>Genre</th><th>Fit evidence</th><th>Best route</th><th>Stage</th><th>Next action</th><th></th></tr></thead><tbody>'+list.map(r=>'<tr><td><div class="person"><b>'+esc(r.name.split(/\s+/).slice(0,2).map(w=>w[0]).join(''))+'</b><div><strong>'+esc(r.name)+'</strong><small>'+esc(r.work||'Work unknown')+'</small></div></div></td><td>'+r.market+'</td><td>'+esc(r.genre)+'</td><td>'+score(r)+'<meter max="100" value="'+score(r)+'"></meter><small>'+(r.checked?'Reviewed':'Unverified')+'</small></td><td>'+esc(recommend(r)?.[0]||'Research')+'</td><td><span class="pill '+(r.stage===6?'good':'')+'">'+steps[r.stage]+'</span></td><td>'+esc(r.due||'—')+'</td><td><button data-id="'+rows.indexOf(r)+'">Open</button></td></tr>').join('')+'</tbody></table></div>':'<section class="empty">'+(discovery?'No saved matches. Research new candidates or relax the filters.':tab==='Follow-ups'?'No scheduled actions. Set a date inside an author profile.':'No matching relationships.')+'</section>')
+    (list.length?'<div class="table"><table><thead><tr><th>Author / Work</th><th>Market</th><th>Genre</th><th>Fit evidence</th><th>Best route</th><th>Stage</th><th>Next action</th><th></th></tr></thead><tbody>'+list.map(r=>'<tr><td><div class="person"><b>'+esc(r.name.split(/\s+/).slice(0,2).map(w=>w[0]).join(''))+'</b><div><strong>'+esc(r.name)+'</strong><small>'+esc(r.work||'Work unknown')+'</small></div></div></td><td>'+r.market+'</td><td>'+esc(r.genre)+'</td><td>'+score(r)+'<meter max="100" value="'+score(r)+'"></meter><small>'+(r.checked?'Reviewed':'Unverified')+'</small></td><td>'+esc(recommend(r)?.[0]||'Research')+'</td><td><span class="pill '+(r.stage===6?'good':'')+'">'+steps[r.stage]+'</span></td><td>'+esc(r.due||'—')+'</td><td><button data-id="'+rows.indexOf(r)+'">Open</button></td></tr>').join('')+'</tbody></table></div>':'<section class="empty">'+(tab==='Follow-ups'?'No scheduled actions. Set a date inside an author profile.':'No matching relationships.')+'</section>')
   $('market').onchange=e=>{market=e.target.value;render()}
   if($('stage'))$('stage').onchange=e=>{stage=e.target.value;render()}
   $('new').onclick=()=>edit()
   document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>detail(rows[b.dataset.id]))
-  if(discovery){
-    $('brief').oninput=e=>brief=e.target.value
-    $('search').onsubmit=e=>{e.preventDefault();market='';render()}
-    $('example').onclick=()=>{brief=example;market='';render()}
-    $('clear').onclick=()=>{brief=market='';render()}
-    $('live').onclick=research
-  }
-}
-async function research(){
-  if(!brief.trim())return notify('Enter a brief or try the France example.')
-  busy=true;notify('Searching Wikipedia for living novelists…');render()
-  try{
-    const found=await discoverFree(brief)
-    notify('')
-    open('Wikipedia candidates · '+found.length,
-      '<p>Search terms suggest possible matches. Confirm genre, market, readership and current activity before outreach.</p>'+
-      '<small>Excerpts from Wikipedia contributors · '+link('https://creativecommons.org/licenses/by-sa/4.0/','CC BY-SA 4.0')+'</small>'+
-      (found.length?found.map((x,i)=>'<section><strong>'+esc(x.name)+'</strong><small>'+x.market+' · '+esc(x.term)+'</small><p>'+esc(x.summary)+'</p><div class="row spread">'+link(x.source,'Wikipedia article')+(rows.some(r=>key(r.name)===key(x.name))?'Already saved':'<button data-add="'+i+'">Add to pipeline</button>')+'</div></section>').join(''):'<p>No results. Try a broader search.</p>'))
-    panel.querySelectorAll('[data-add]').forEach(button=>button.onclick=()=>{
-      const x=found[button.dataset.add]
-      const r=record(x)
-      log(r,'Wikipedia lead · '+x.source+' · '+x.term+' · Check genre and identity')
-      merge(rows,[r]);save();button.replaceWith('Saved to Pipeline')
-    })
-  }catch(e){notify('Free search unavailable. '+e.message)}
-  finally{busy=false;render()}
 }
 const labels=['Author name','Market','Correspondence language','Genre (English)','Featured work','Work URL','Readership evidence','Evidence URL','Latest publication','Release URL','Why it suits episodic audio','Work observation in chosen language','Primary channel','Business contact URL','Other channel','Other contact URL']
 function edit(r){
@@ -262,7 +346,8 @@ function edit(r){
 function detail(r){
   const best=recommend(r),blocked=r.stage===7
   open(r.name,'<p>'+r.market+' · '+r.language+' · '+esc(r.genre)+' · '+steps[r.stage]+'</p><button id="edit">Edit research</button>'+
-    (blocked?'':'<section><strong>Gemini · Free Tier</strong><p class="dim">Uses public profile details and available Wikipedia text. Verify all suggestions. No automatic sending.</p><div class="row"><button id="aiResearch">Research with Gemini</button>'+(draft(r)?'<button id="aiDraft">Draft with Gemini</button>':'<small>Verify sources to unlock outreach.</small>')+'</div><p id="aiOutput" role="status"></p></section>')+
+    (blocked||!publicLinks(r)?'':'<section><strong>Public profiles</strong>'+publicLinks(r)+'<small>Confirm the channel accepts business inquiries before adding it to your outreach routes.</small></section>')+
+    (blocked?'':'<section><strong>Gemini</strong><p class="dim">Uses public profile details. Verify all suggestions. No automatic sending.</p><div class="row"><button id="aiResearch">Research with Gemini</button>'+(draft(r)?'<button id="aiDraft">Draft with Gemini</button>':'<small>Verify sources to unlock outreach.</small>')+'</div><p id="aiOutput" role="status"></p></section>')+
     '<section><strong>Fit evidence · '+score(r)+'/100</strong><p class="dim">'+Object.entries(signals(r)).map(([k,v])=>k+' +'+v).join(' / ')+'</p><h3>'+esc(r.work||'No work')+'</h3>'+link(r.workURL,'Book details')+' '+link(r.releaseURL,r.published||'Release')+'<p>'+esc(r.audience||'No readership evidence')+'</p>'+link(r.proofURL,'Check evidence')+'<p>'+esc(r.fit)+'</p><p>'+esc(r.hook)+'</p><h3>Recommended route</h3>'+
     (blocked?'Suppressed':best?link(best[1],best[0]):'No business route yet')+
     '<small>Preference order · '+channels.join(' → ')+'</small>'+
@@ -293,7 +378,7 @@ function detail(r){
   })
 }
 $('backup').onclick=()=>{
-  open('Workspace','<p>Local browser storage only. Keep backups private. Imports add new names and skip existing ones.</p><button id="export">Export backup</button><label>Import JSON<input type="file" id="file" accept=".json"></label><p>Three sample profiles are included. All require review. One includes a dated release.</p><button id="remove">Remove untouched samples</button>')
+  open('Workspace','<p>Local browser storage only. Keep backups private. Imports add new names and skip existing ones.</p><button id="export">Export backup</button><label>Import JSON<input type="file" id="file" accept=".json"></label>')
   $('export').onclick=()=>{
     const a=document.createElement('a')
     a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}))
@@ -303,6 +388,7 @@ $('backup').onclick=()=>{
     const data=JSON.parse(await e.target.files[0].text())
     const incoming=data.map(x=>{
       const r=record(x)
+      if(Array.isArray(x.profiles))r.profiles=x.profiles.filter(p=>p&&typeof p.href==='string'&&/^https?:\/\//i.test(p.href)).slice(0,8)
       if(Number.isInteger(x.stage)&&steps[x.stage])r.stage=x.stage
       r.checked=x.checked===true&&!!signals(r).Readership&&!!signals(r)['Audio fit']&&!!recommend(r)
       if(r.stage<6&&/^\d{4}-\d\d-\d\d$/.test(x.due))r.due=x.due
@@ -317,7 +403,6 @@ $('backup').onclick=()=>{
     const count=merge(rows,incoming)
     panel.close();switchTab('Pipeline');save();notify(count+' profiles imported. Suppression takes precedence for duplicate names.')
   })
-  $('remove').onclick=()=>{rows=rows.filter(r=>r.log.length!==1||r.log[0].date!=='Sample'||r.stage!==0);panel.close();save()}
 }
 render()
 
@@ -331,7 +416,7 @@ function geminiControls(r){
       output.textContent='Use the Cloudflare Worker link or the local Node server for Gemini.'
       return
     }
-    if(!confirm('Send public profile facts and, for research, the linked Wikipedia biography to Google? Free-tier inputs may be used to improve Google products.'))return
+    if(!confirm('Send public author details to Gemini? Google may use submitted information to improve its products.'))return
     const page=r.log.map(e=>e.text.match(/en\.wikipedia\.org\/\?curid=(\d+)/)?.[1]).find(Boolean)
     const buttons=[$('aiResearch'),$('aiDraft')].filter(Boolean)
     buttons.forEach(b=>b.disabled=true)
@@ -358,6 +443,5 @@ function geminiControls(r){
   for(const [id,task] of [['aiResearch','research'],['aiDraft','draft']]){
     if($(id))$(id).onclick=()=>{panel.querySelector('.aiUse')?.remove();run(task)}
   }
-}
-})()</script>
+}})()</script>
 </html>

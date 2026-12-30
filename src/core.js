@@ -63,27 +63,3 @@ export function merge(rows,incoming){
   return additions.length
 }
 
-export async function discoverFree(brief,request=fetch){
-  const q=parse(brief)
-  const results=[]
-  const national={France:'French',Germany:'German',Mexico:'Mexican'}
-  for(const market of q.countries.length?q.countries:Object.keys(markets)){
-    const category='incategory:Living_people incategory:21st-century_'+national[market]+'_novelists'
-    const queries=q.genres.map(g=>g+' '+category)
-    queries.push(category)
-    for(const query of queries){
-      if(query===category&&results.some(x=>x.market===market))break
-      const params=new URLSearchParams({origin:'*',action:'query',format:'json',generator:'search',gsrsearch:query,gsrlimit:'20',prop:'extracts',exintro:'1',explaintext:'1',exchars:'480',exlimit:'20'})
-      const res=await request('https://en.wikipedia.org/w/api.php?'+params,{signal:AbortSignal.timeout(18000)})
-      if(!res.ok)throw Error('Wikipedia returned '+res.status+'. Try again later.')
-      const data=await res.json()
-      if(data.error)throw Error(data.error.info)
-      for(const page of Object.values(data.query?.pages||{}).sort((a,b)=>a.index-b.index)){
-        const name=page.title.replace(/ \([^)]*\)$/,'')
-        if(results.some(x=>key(x.name)===key(name)))continue
-        results.push({name,market,summary:page.extract||'',source:'https://en.wikipedia.org/?curid='+page.pageid,term:query===category?'General novelist search':query.split(' incategory')[0]})
-      }
-    }
-  }
-  return results.slice(0,q.limit)
-}

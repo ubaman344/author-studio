@@ -18,7 +18,8 @@ export default {
     let input
     try{
       input=await request.json()
-      if(!['research','draft'].includes(input.task)||typeof input.profile?.name!=='string')
+      if(input.task==='discover' ? typeof input.brief!=='string'||!input.brief.trim()||input.brief.length>700 :
+         !['research','draft'].includes(input.task)||typeof input.profile?.name!=='string')
         throw Error()
     }catch{return json({error:'Invalid profile or task.'},400)}
     try{
@@ -29,7 +30,7 @@ export default {
           return json({error:'Demo limit reached. Try again in a minute.'},429)
       }
       const result=await research(input,fetch,env.GEMINI_API_KEY)
-      return json({text:result.text})
+      return json(input.task==='discover'?result:{text:result.text})
     }catch(e){
       if(e.message?.startsWith('Gemini quota reached'))return json({error:'Free quota reached. Use the template or try later.'},429)
       return json({error:'Research unavailable. Check the public profile or use the template.'},502)

@@ -1,5 +1,5 @@
 import {mkdirSync,copyFileSync,readdirSync} from 'node:fs'
-const files=['index.html','src/core.js','src/app.js','src/style.css','src/seed.js']
+const files=['index.html','src/core.js','src/app.js','src/style.css','src/discover.js']
 mkdirSync('dist/src',{recursive:true})
 for(const file of files)copyFileSync(file,'dist/'+file)
 for(const path of readdirSync('dist',{recursive:true})){

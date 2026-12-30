@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 const read=p=>readFileSync(p,'utf8').replace(/^\uFEFF/,'')
 const code=read('src/core.js').replaceAll('export ','')+'\n'+
-  read('src/seed.js').replace('const seed=','const examples=').replace('export default seed.map','const seed=examples.map')+'\n'+
+  read('src/discover.js').replaceAll('export ','')+'\n'+
   read('src/app.js').replace(/^import .*$/gm,'')
 new Function(code)
 writeFileSync('preview.html',read('index.html')

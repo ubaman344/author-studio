@@ -1,0 +1,32 @@
+# Only the project source, tests and deployment configuration belong in Git.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/package.json
+!/package-lock.json
+!/server.js
+!/worker.js
+!/wrangler.jsonc
+!/.nojekyll
+!/src/
+!/scripts/
+!/test/
+/src/*
+/scripts/*
+/test/*
+!/src/*.js
+!/src/*.css
+!/scripts/*.js
+!/test/*.test.js
+
+# Private settings, local dependencies, caches and generated files.
+.env*
+.dev.vars*
+node_modules/
+.wrangler/
+dist/
+*.local.json
+*.log
+*.pem
+*.key
